@@ -1,4 +1,3 @@
-import { AlertTriangle, CheckCircle2, Clock } from "lucide-react";
 import type { TransparencyStatus } from "@/types/budget";
 
 interface StatusBadgeProps {
@@ -9,43 +8,31 @@ interface StatusBadgeProps {
 const STATUS_STYLES: Record<
   TransparencyStatus,
   {
-    bg: string;
+    dot: string;
     text: string;
-    border: string;
-    icon: typeof CheckCircle2;
   }
 > = {
   Terverifikasi: {
-    bg: "bg-emerald-50",
-    text: "text-[#059669]",
-    border: "border-emerald-200",
-    icon: CheckCircle2,
+    dot: "bg-emerald-600",
+    text: "text-emerald-700",
   },
   "Menunggu Laporan": {
-    bg: "bg-amber-50",
-    text: "text-[#D97706]",
-    border: "border-amber-200",
-    icon: Clock,
+    dot: "bg-amber-500",
+    text: "text-amber-700",
   },
   "Perlu Klarifikasi": {
-    bg: "bg-red-50",
-    text: "text-[#DC2626]",
-    border: "border-red-200",
-    icon: AlertTriangle,
+    dot: "bg-red-600",
+    text: "text-red-700",
   },
 };
 
 export function StatusBadge({ status, size = "sm" }: StatusBadgeProps) {
   const style = STATUS_STYLES[status];
-  const Icon = style.icon;
-  const paddingClass =
-    size === "md" ? "px-3 py-1 text-xs" : "px-2.5 py-0.5 text-[11px]";
+  const textSize = size === "md" ? "text-xs" : "text-[11px]";
 
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 rounded-full border font-semibold ${style.bg} ${style.text} ${style.border} ${paddingClass}`}
-    >
-      <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+    <span className={`inline-flex items-center gap-1.5 font-medium ${style.text} ${textSize}`}>
+      <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${style.dot}`} aria-hidden="true" />
       <span>{status}</span>
     </span>
   );

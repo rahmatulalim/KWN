@@ -1,17 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  color-scheme: light;
+  --background: #f5f5f7;
+  --foreground: #1d1d1f;
   --surface: #ffffff;
-  --border-subtle: #e2e8f0;
-  --primary-blue: #1d4ed8;
-  --primary-soft: #eff6ff;
-  --secondary-green: #059669;
-  --teal-accent: #0d9488;
-  --neutral-slate: #64748b;
-  --warning-amber: #d97706;
-  --alert-red: #dc2626;
+  --subtle: #f5f5f7;
+  --border-subtle: #e5e5ea;
+  --border-strong: #d2d2d7;
+  --primary-blue: #0071e3;
+  --primary-hover: #0077ed;
+  --primary-soft: #f0f6ff;
+  --secondary-green: #248a3d;
+  --teal-accent: #0071e3;
+  --neutral-slate: #6e6e73;
+  --warning-amber: #b25000;
+  --alert-red: #d70015;
 }
 
 @theme inline {
@@ -22,7 +26,7 @@
   --color-primary-soft: var(--primary-soft);
   --color-secondary: var(--secondary-green);
   --color-teal: var(--teal-accent);
-  --font-sans: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -34,20 +38,24 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
   font-feature-settings: "tnum" on, "lnum" on;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom accessible range slider styling for What-If Simulator */
+/* Apple-style minimalist range slider */
 input[type="range"].civic-slider {
   -webkit-appearance: none;
   appearance: none;
-  height: 8px;
+  height: 4px;
   border-radius: 9999px;
-  background: #e2e8f0;
+  background: #d2d2d7;
   outline: none;
   cursor: pointer;
 }
@@ -58,31 +66,40 @@ input[type="range"].civic-slider::-webkit-slider-thumb {
   width: 20px;
   height: 20px;
   border-radius: 9999px;
-  background: #1d4ed8;
-  border: 2.5px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
-  transition: transform 0.15s ease, background-color 0.15s ease;
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16), 0 0 1px rgba(0, 0, 0, 0.08);
+  transition: transform 0.15s ease;
 }
 
 input[type="range"].civic-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.1);
-  background: #1e40af;
+  transform: scale(1.06);
 }
 
 input[type="range"].civic-slider.green::-webkit-slider-thumb {
-  background: #059669;
-}
-
-input[type="range"].civic-slider.green::-webkit-slider-thumb:hover {
-  background: #047857;
+  background: #ffffff;
+  border: 1.5px solid #248a3d;
 }
 
 input[type="range"].civic-slider::-moz-range-thumb {
   width: 20px;
   height: 20px;
   border-radius: 9999px;
-  background: #1d4ed8;
-  border: 2.5px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
   cursor: pointer;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
 }

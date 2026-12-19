@@ -11,7 +11,6 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { RotateCcw, SlidersHorizontal, Sparkles } from "lucide-react";
 import {
   calculateStudentDirectRightShare,
   formatIDR,
@@ -54,19 +53,19 @@ function WhatIfTooltip({
 
   const row = payload[0].payload;
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-3 text-xs shadow-lg">
-      <p className="font-bold text-slate-900">{row.name}</p>
-      <div className="mt-1.5 space-y-1 tabular-nums text-slate-700">
+    <div className="rounded-xl border border-black/[0.08] bg-white p-3 text-xs shadow-[0_4px_16px_rgba(0,0,0,0.08)]">
+      <p className="font-semibold text-[#1D1D1F]">{row.name}</p>
+      <div className="mt-1.5 space-y-1 text-[#6E6E73] tabular-nums">
         <div className="flex justify-between gap-4">
-          <span>Saat Ini:</span>
-          <span className="font-semibold">
+          <span>Saat ini</span>
+          <span className="font-medium text-[#1D1D1F]">
             {formatPct(row.sebelum)} (
             {formatIDR(monthlyTuition * (row.sebelum / 100))})
           </span>
         </div>
         <div className="flex justify-between gap-4">
-          <span>Setelah Diubah:</span>
-          <span className="font-semibold text-[#059669]">
+          <span>Simulasi</span>
+          <span className="font-medium text-[#0071E3]">
             {formatPct(row.sesudah)} (
             {formatIDR(monthlyTuition * (row.sesudah / 100))})
           </span>
@@ -141,7 +140,7 @@ export function WhatIfSimulator({
       sesudah: Number(((opsCat?.actualPct ?? 0) - opsShift).toFixed(1)),
     },
     {
-      name: "Acara/Adm",
+      name: "Acara",
       sebelum: admCat?.actualPct ?? 0,
       sesudah: Number(((admCat?.actualPct ?? 0) - admShift).toFixed(1)),
     },
@@ -154,85 +153,38 @@ export function WhatIfSimulator({
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
+    <div className="rounded-2xl border border-black/[0.06] bg-white p-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-black/[0.06] pb-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-semibold text-[#1D4ED8]">
-            <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-            Slider Simulasi What-If
-          </span>
-          <h2 className="mt-2 text-lg font-bold text-slate-900 sm:text-xl">
-            Coba Ubah Alokasi Anggaran ({snapshot.label})
+          <h2 className="text-[15px] font-semibold text-[#1D1D1F]">
+            Simulator realokasi anggaran
           </h2>
-          <p className="mt-0.5 text-sm text-slate-600">
-            Geser slider untuk memindahkan biaya gedung &amp; acara ke hak
-            mahasiswa.
+          <p className="mt-0.5 text-xs text-[#86868B]">
+            Geser persentase penghematan untuk melihat tambahan hak mahasiswa.
           </p>
         </div>
 
         <button
           type="button"
           onClick={handleReset}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+          className="text-xs font-medium text-[#0071E3] hover:underline"
         >
-          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Reset</span>
+          Reset
         </button>
       </div>
 
-      <div className="mt-5 grid gap-6 lg:grid-cols-12">
+      <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-start">
         {/* Controls */}
-        <div className="space-y-4 lg:col-span-5">
-          {/* Slider 1 */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-            <div className="flex items-center justify-between gap-2">
-              <label
-                htmlFor="slider-adm"
-                className="text-sm font-bold text-slate-800"
-              >
-                Kurangi Biaya Acara &amp; Seremonial
+        <div className="space-y-6 lg:col-span-5">
+          <div>
+            <div className="flex items-baseline justify-between text-xs">
+              <label htmlFor="slider-ops" className="font-medium text-[#1D1D1F]">
+                Hemat operasional gedung
               </label>
-              <span className="rounded-md bg-amber-100 px-2 py-0.5 text-xs font-bold text-[#D97706] tabular-nums">
-                -{formatPct(admShift)}
-              </span>
-            </div>
-            <p className="mt-1 text-xs text-slate-500">
-              {formatPct(admCat?.actualPct ?? 0)} →{" "}
-              <strong className="text-slate-800">
-                {formatPct((admCat?.actualPct ?? 0) - admShift)}
-              </strong>
-            </p>
-            <input
-              id="slider-adm"
-              type="range"
-              min={0}
-              max={maxAdmShift}
-              step={0.5}
-              value={admShift}
-              onChange={(e) => setAdmShiftInput(Number(e.target.value))}
-              className="civic-slider mt-3 w-full"
-            />
-          </div>
-
-          {/* Slider 2 */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-            <div className="flex items-center justify-between gap-2">
-              <label
-                htmlFor="slider-ops"
-                className="text-sm font-bold text-slate-800"
-              >
-                Hemat Listrik &amp; Operasional Gedung
-              </label>
-              <span className="rounded-md bg-slate-200 px-2 py-0.5 text-xs font-bold text-slate-700 tabular-nums">
+              <span className="font-semibold text-[#1D1D1F] tabular-nums">
                 -{formatPct(opsShift)}
               </span>
             </div>
-            <p className="mt-1 text-xs text-slate-500">
-              {formatPct(opsCat?.actualPct ?? 0)} →{" "}
-              <strong className="text-slate-800">
-                {formatPct((opsCat?.actualPct ?? 0) - opsShift)}
-              </strong>
-            </p>
             <input
               id="slider-ops"
               type="range"
@@ -245,165 +197,122 @@ export function WhatIfSimulator({
             />
           </div>
 
-          {/* Slider 3 */}
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
-            <div className="flex items-center justify-between gap-2">
-              <label
-                htmlFor="slider-ratio"
-                className="text-sm font-bold text-slate-800"
-              >
-                Bagikan Hasil Hemat ke Mahasiswa
+          <div>
+            <div className="flex items-baseline justify-between text-xs">
+              <label htmlFor="slider-adm" className="font-medium text-[#1D1D1F]">
+                Hemat acara &amp; seremonial
               </label>
-              <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-bold text-[#059669] tabular-nums">
-                +{formatPct(totalShiftedPct)}
+              <span className="font-semibold text-[#1D1D1F] tabular-nums">
+                -{formatPct(admShift)}
               </span>
             </div>
-            <p className="mt-1 text-xs text-slate-600">
-              <strong>{beasiswaRatio}%</strong> Beasiswa (+
-              {formatPct(addedToBeasiswa)}) •{" "}
-              <strong>{100 - beasiswaRatio}%</strong> Lab (+
-              {formatPct(addedToLab)})
-            </p>
+            <input
+              id="slider-adm"
+              type="range"
+              min={0}
+              max={maxAdmShift}
+              step={0.5}
+              value={admShift}
+              onChange={(e) => setAdmShiftInput(Number(e.target.value))}
+              className="civic-slider mt-3 w-full"
+            />
+          </div>
+
+          <div>
+            <div className="flex items-baseline justify-between text-xs">
+              <label htmlFor="slider-ratio" className="font-medium text-[#1D1D1F]">
+                Pembagian hasil hemat
+              </label>
+              <span className="text-[#6E6E73] tabular-nums">
+                {beasiswaRatio}% beasiswa · {100 - beasiswaRatio}% lab
+              </span>
+            </div>
             <input
               id="slider-ratio"
               type="range"
               min={0}
               max={100}
-              step={5}
+              step={10}
               value={beasiswaRatio}
               onChange={(e) => setBeasiswaRatio(Number(e.target.value))}
-              className="civic-slider green mt-3 w-full"
+              className="civic-slider mt-3 w-full"
             />
+          </div>
+
+          {/* Impact Summary */}
+          <div className="grid grid-cols-2 gap-4 border-t border-black/[0.06] pt-5 tabular-nums">
+            <div>
+              <p className="text-[11px] text-[#86868B]">Hak mahasiswa baru</p>
+              <p className="mt-0.5 text-xl font-semibold text-[#1D1D1F]">
+                {formatPct(newDirectPct)}
+              </p>
+              <p className="text-xs text-[#248A3D]">
+                {formatVariancePct(totalShiftedPct)}
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] text-[#86868B]">Tambahan per bulan</p>
+              <p className="mt-0.5 text-xl font-semibold text-[#1D1D1F]">
+                {formatVarianceIDR(addedMonthlyIDR)}
+              </p>
+              <p className="text-xs text-[#86868B]">
+                {formatIDR(addedSemesterIDR)} / semester
+              </p>
+            </div>
           </div>
         </div>
 
-        {/* Live Outcome + Chart */}
-        <div className="flex flex-col justify-between space-y-4 lg:col-span-7">
-          <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-              <p className="text-xs font-medium text-slate-500">
-                Porsi Mahasiswa Awal
-              </p>
-              <p className="mt-1 text-2xl font-bold text-slate-900 tabular-nums">
-                {formatPct(baselineDirect.actualPct)}
-              </p>
-              <p className="mt-0.5 text-xs text-slate-500">
-                Rencana: {formatPct(baselineDirect.plannedPct)}
-              </p>
+        {/* Chart */}
+        <div className="h-[260px] w-full lg:col-span-7">
+          {!isClient ? (
+            <div className="flex h-full items-center justify-center text-xs text-[#86868B]">
+              Memuat grafik...
             </div>
-
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
-              <p className="text-xs font-semibold text-[#059669]">
-                Skor Setelah Diubah
-              </p>
-              <div className="mt-1 flex items-baseline gap-2 tabular-nums">
-                <p className="text-2xl font-bold text-[#059669]">
-                  {formatPct(newDirectPct)}
-                </p>
-                {totalShiftedPct > 0 && (
-                  <span className="text-xs font-bold text-emerald-700">
-                    ({formatVariancePct(totalShiftedPct)})
-                  </span>
-                )}
-              </div>
-              <p className="mt-0.5 text-xs text-emerald-800">
-                {newDirectPct >= 70
-                  ? "Berpihak ke Mahasiswa"
-                  : newDirectPct >= 65
-                    ? "Cukup Berimbang"
-                    : "Perlu Perbaikan"}
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-blue-200 bg-[#EFF6FF] p-4">
-              <p className="text-xs font-semibold text-[#1D4ED8]">
-                Tambahan Dana Mahasiswa
-              </p>
-              <p className="mt-1 text-xl font-bold text-slate-900 tabular-nums">
-                {formatVarianceIDR(addedMonthlyIDR)}
-                <span className="text-xs font-normal text-slate-600">
-                  /bln
-                </span>
-              </p>
-              <p className="mt-0.5 text-xs font-medium text-[#1D4ED8] tabular-nums">
-                {formatVarianceIDR(addedSemesterIDR)} / sem
-              </p>
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
-            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
-              Perbandingan Sebelum vs. Sesudah (%)
-            </p>
-            <div className="h-[225px] w-full">
-              {!isClient ? (
-                <div className="flex h-full items-center justify-center rounded-lg bg-slate-50 text-sm text-slate-400">
-                  Memuat grafik...
-                </div>
-              ) : (
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart
-                    data={chartData}
-                    margin={{ top: 8, right: 12, left: -12, bottom: 10 }}
-                    barGap={6}
-                  >
-                    <CartesianGrid
-                      strokeDasharray="3 3"
-                      vertical={false}
-                      stroke="#E2E8F0"
-                    />
-                    <XAxis
-                      dataKey="name"
-                      interval={0}
-                      tickMargin={8}
-                      tick={{ fill: "#334155", fontSize: 11, fontWeight: 600 }}
-                      axisLine={{ stroke: "#CBD5E1" }}
-                      tickLine={false}
-                    />
-                    <YAxis
-                      tick={{ fill: "#475569", fontSize: 11 }}
-                      axisLine={false}
-                      tickLine={false}
-                      tickFormatter={(v: number) => `${v}%`}
-                    />
-                    <Tooltip
-                      content={<WhatIfTooltip monthlyTuition={monthlyTuition} />}
-                    />
-                    <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "6px" }} />
-                    <Bar
-                      dataKey="sebelum"
-                      name="Saat Ini (%)"
-                      fill="#94A3B8"
-                      radius={[5, 5, 0, 0]}
-                      maxBarSize={28}
-                    />
-                    <Bar
-                      dataKey="sesudah"
-                      name="Setelah Diubah (%)"
-                      fill="#059669"
-                      radius={[5, 5, 0, 0]}
-                      maxBarSize={28}
-                    />
-                  </BarChart>
-                </ResponsiveContainer>
-              )}
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 rounded-xl border border-blue-200 bg-[#EFF6FF]/80 px-3.5 py-2.5 text-xs text-slate-700">
-            <Sparkles
-              className="h-4 w-4 shrink-0 text-[#1D4ED8]"
-              aria-hidden="true"
-            />
-            <p>
-              Untuk 1.000 mahasiswa, efisiensi {formatPct(totalShiftedPct)} ini
-              menambah{" "}
-              <strong className="text-[#1D4ED8] tabular-nums">
-                {formatIDR(addedSemesterIDR * 1000)}
-              </strong>{" "}
-              dana beasiswa &amp; lab per semester.
-            </p>
-          </div>
+          ) : (
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={chartData}
+                margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
+                barGap={4}
+              >
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  vertical={false}
+                  stroke="#E5E5EA"
+                />
+                <XAxis
+                  dataKey="name"
+                  tick={{ fill: "#6E6E73", fontSize: 11 }}
+                  axisLine={{ stroke: "#E5E5EA" }}
+                  tickLine={false}
+                />
+                <YAxis
+                  tick={{ fill: "#86868B", fontSize: 11 }}
+                  axisLine={false}
+                  tickLine={false}
+                  tickFormatter={(v: number) => `${v}%`}
+                />
+                <Tooltip
+                  content={<WhatIfTooltip monthlyTuition={monthlyTuition} />}
+                />
+                <Legend wrapperStyle={{ fontSize: "11px", paddingTop: "8px" }} />
+                <Bar
+                  dataKey="sebelum"
+                  name="Saat ini"
+                  fill="#D2D2D7"
+                  radius={[4, 4, 0, 0]}
+                  maxBarSize={24}
+                />
+                <Bar
+                  dataKey="sesudah"
+                  name="Simulasi"
+                  fill="#0071E3"
+                  radius={[4, 4, 0, 0]}
+                  maxBarSize={24}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          )}
         </div>
       </div>
     </div>

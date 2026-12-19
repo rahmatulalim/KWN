@@ -14,7 +14,7 @@ export function MonthSelector({
 }: MonthSelectorProps) {
   return (
     <div
-      className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6"
+      className="grid grid-cols-2 gap-1 rounded-xl bg-black/[0.05] p-1 sm:grid-cols-3 lg:grid-cols-6"
       role="tablist"
       aria-label="Pilih periode bulan dalam semester"
     >
@@ -24,10 +24,10 @@ export function MonthSelector({
 
         const dotColor =
           summary.overallStatus === "Perlu Klarifikasi"
-            ? "bg-[#DC2626]"
+            ? "bg-[#D70015]"
             : summary.overallStatus === "Menunggu Laporan"
-              ? "bg-[#D97706]"
-              : "bg-[#059669]";
+              ? "bg-[#B25000]"
+              : "bg-[#248A3D]";
 
         return (
           <button
@@ -36,28 +36,22 @@ export function MonthSelector({
             role="tab"
             aria-selected={isActive}
             onClick={() => onSelectMonth(item.month)}
-            className={`group flex flex-col items-start rounded-xl border px-3.5 py-2.5 text-left transition-all ${
+            className={`flex flex-col items-start rounded-lg px-3.5 py-2 text-left transition-all ${
               isActive
-                ? "border-[#1D4ED8] bg-[#1D4ED8] text-white shadow-sm"
-                : "border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-[#EFF6FF]/60"
+                ? "bg-white text-[#1D1D1F] shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
+                : "text-[#6E6E73] hover:text-[#1D1D1F]"
             }`}
           >
             <div className="flex w-full items-center justify-between gap-2">
-              <span className="text-sm font-bold whitespace-nowrap">
+              <span className={`text-[13px] whitespace-nowrap ${isActive ? "font-semibold" : "font-medium"}`}>
                 {item.label}
               </span>
               <span
                 title={`Status: ${summary.overallStatus}`}
-                className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-                  isActive ? "ring-2 ring-white/80" : ""
-                } ${dotColor}`}
+                className={`h-1.5 w-1.5 shrink-0 rounded-full ${dotColor}`}
               />
             </div>
-            <span
-              className={`mt-0.5 text-xs whitespace-nowrap ${
-                isActive ? "text-blue-100" : "text-slate-500"
-              }`}
-            >
+            <span className="mt-0.5 text-[11px] text-[#86868B] whitespace-nowrap">
               {item.phaseLabel}
             </span>
           </button>

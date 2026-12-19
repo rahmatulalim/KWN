@@ -81,36 +81,36 @@ function CustomChartTooltip({
 
   const item = payload[0].payload;
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-3 text-xs shadow-lg">
-      <div className="flex items-center gap-2 font-bold text-slate-900">
+    <div className="rounded-xl border border-black/[0.08] bg-white p-3 text-xs shadow-[0_4px_16px_rgba(0,0,0,0.08)]">
+      <div className="flex items-center gap-2 font-semibold text-[#1D1D1F]">
         <span
-          className="h-2.5 w-2.5 rounded-full"
+          className="h-2 w-2 rounded-full"
           style={{ backgroundColor: item.color }}
         />
         <span>{item.name}</span>
       </div>
-      <div className="mt-2 space-y-1 text-slate-700 tabular-nums">
+      <div className="mt-2 space-y-1 text-[#6E6E73] tabular-nums">
         <div className="flex items-center justify-between gap-4">
-          <span>Rencana:</span>
-          <span className="font-semibold">
+          <span>Rencana</span>
+          <span className="font-medium text-[#1D1D1F]">
             {formatPct(item.plannedPct)} ({formatIDR(item.plannedIDR)})
           </span>
         </div>
         <div className="flex items-center justify-between gap-4">
-          <span>Terpakai:</span>
-          <span className="font-semibold text-slate-900">
+          <span>Terpakai</span>
+          <span className="font-medium text-[#1D1D1F]">
             {formatPct(item.actualPct)} ({formatIDR(item.actualIDR)})
           </span>
         </div>
-        <div className="flex items-center justify-between gap-4 border-t border-slate-100 pt-1">
-          <span>Selisih dari Rencana:</span>
+        <div className="flex items-center justify-between gap-4 border-t border-black/[0.06] pt-1">
+          <span>Selisih</span>
           <span
-            className={`font-semibold ${
+            className={`font-medium ${
               item.variancePct > 0
-                ? "text-[#D97706]"
+                ? "text-[#B25000]"
                 : item.variancePct < 0
-                  ? "text-[#1D4ED8]"
-                  : "text-[#059669]"
+                  ? "text-[#0071E3]"
+                  : "text-[#248A3D]"
             }`}
           >
             {formatVariancePct(item.variancePct)}
@@ -158,44 +158,44 @@ export function AllocationChart({
   });
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+    <div className="rounded-2xl border border-black/[0.06] bg-white p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold text-slate-900 sm:text-lg">
-            Grafik Pembagian Dana
+          <h2 className="text-[15px] font-semibold tracking-tight text-[#1D1D1F]">
+            Pembagian Dana
           </h2>
-          <p className="text-xs text-slate-500">
-            Bandingkan rencana awal dengan dana yang benar-benar terpakai.
+          <p className="text-xs text-[#86868B]">
+            Perbandingan rencana awal dengan realisasi.
           </p>
         </div>
 
         <div
-          className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-1"
+          className="inline-flex rounded-lg bg-black/[0.05] p-0.5"
           role="group"
           aria-label="Jenis grafik alokasi"
         >
           <button
             type="button"
             onClick={() => setChartView("bar")}
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-all ${
               chartView === "bar"
-                ? "bg-[#1D4ED8] text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-white text-[#1D1D1F] shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
+                : "text-[#6E6E73] hover:text-[#1D1D1F]"
             }`}
           >
-            <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
+            <BarChart3 className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
             <span>Batang</span>
           </button>
           <button
             type="button"
             onClick={() => setChartView("donut")}
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-all ${
               chartView === "donut"
-                ? "bg-[#1D4ED8] text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-white text-[#1D1D1F] shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
+                : "text-[#6E6E73] hover:text-[#1D1D1F]"
             }`}
           >
-            <PieChartIcon className="h-3.5 w-3.5" aria-hidden="true" />
+            <PieChartIcon className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
             <span>Donat</span>
           </button>
         </div>

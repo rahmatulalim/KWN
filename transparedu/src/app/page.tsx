@@ -2,16 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
-import {
-  ArrowRight,
-  Building2,
-  ChevronRight,
-  Coins,
-  Info,
-  Layers,
-  ShieldCheck,
-  Wallet,
-} from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { AllocationChart } from "@/components/AllocationChart";
 import { CategoryDrilldownModal } from "@/components/CategoryDrilldownModal";
 import { MonthSelector } from "@/components/MonthSelector";
@@ -72,70 +63,56 @@ export default function HomePage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-4 pt-8 pb-12 sm:px-6 sm:pt-10 lg:px-8">
-      {/* 1-line Quick Guide */}
-      <div className="flex items-center gap-2 rounded-xl border border-blue-200 bg-[#EFF6FF] px-4 py-2.5 text-xs font-semibold text-[#1D4ED8] sm:text-sm">
-        <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
-        <span>
-          Cara pakai: 1. Pilih UKT → 2. Pilih Bulan → 3. Klik salah satu kartu
-          untuk lihat rincian
-        </span>
-      </div>
-
-      {/* Hero + Controls */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+    <div className="mx-auto w-full max-w-[1440px] space-y-8 px-5 pt-8 pb-16 sm:px-8 sm:pt-10 lg:px-12">
+      {/* Header & Controls */}
+      <section className="space-y-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-[#EFF6FF] px-3 py-1 text-xs font-semibold text-[#1D4ED8]">
-              <Wallet className="h-3.5 w-3.5" aria-hidden="true" />
-              Langkah 1 • Cek Uangku
-            </span>
-            <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-              Ke Mana Uang Kuliahku Bulan Ini?
+            <h1 className="text-2xl font-semibold tracking-tight text-[#1D1D1F] sm:text-3xl">
+              Alokasi uang kuliah bulan ini
             </h1>
-            <p className="mt-1 text-sm text-slate-600">
-              Lihat pembagian uang kuliahmu per bulan dan klik tiap pos untuk
-              detailnya.
+            <p className="mt-1 text-sm text-[#6E6E73]">
+              Pilih UKT dan bulan, lalu klik pos anggaran untuk melihat rincian.
             </p>
           </div>
 
           <div
-            className="inline-flex self-start rounded-xl border border-slate-200 bg-slate-50 p-1 lg:self-auto"
+            className="inline-flex self-start rounded-lg border border-black/[0.06] bg-zinc-50 p-0.5 sm:self-auto"
             role="group"
             aria-label="Pilih tampilan Rupiah atau Persentase"
           >
             <button
               type="button"
               onClick={() => setDisplayMode("idr")}
-              className={`rounded-lg px-3.5 py-2 text-xs font-bold transition-colors ${
+              className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                 displayMode === "idr"
-                  ? "bg-[#1D4ED8] text-white shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-white text-[#1D1D1F] border border-black/[0.06]"
+                  : "text-[#6E6E73] hover:text-[#1D1D1F] border border-transparent"
               }`}
             >
-              Rupiah (Rp)
+              Rupiah
             </button>
             <button
               type="button"
               onClick={() => setDisplayMode("pct")}
-              className={`rounded-lg px-3.5 py-2 text-xs font-bold transition-colors ${
+              className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                 displayMode === "pct"
-                  ? "bg-[#1D4ED8] text-white shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-white text-[#1D1D1F] border border-black/[0.06]"
+                  : "text-[#6E6E73] hover:text-[#1D1D1F] border border-transparent"
               }`}
             >
-              Persentase (%)
+              Persen
             </button>
           </div>
         </div>
 
-        {/* Tuition Presets & Custom Input */}
-        <div className="mt-5 grid gap-4 rounded-xl border border-blue-100 bg-[#EFF6FF]/60 p-4 lg:grid-cols-12 lg:items-center">
+        {/* Clean Controls Bar */}
+        <div className="grid gap-5 border-y border-black/[0.06] py-5 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
-            <p className="text-xs font-bold uppercase tracking-wide text-[#1D4ED8]">
-              Pilih UKT per Semester
+            <p className="text-xs font-medium text-[#6E6E73]">
+              UKT per semester
             </p>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <div className="mt-2 flex flex-wrap gap-1.5">
               {TUITION_PRESETS.map((preset) => {
                 const isSelected = semesterTuition === preset;
                 return (
@@ -143,10 +120,10 @@ export default function HomePage() {
                     key={preset}
                     type="button"
                     onClick={() => setSemesterTuition(preset)}
-                    className={`rounded-lg border px-3.5 py-2 text-xs font-bold transition-all tabular-nums sm:text-sm ${
+                    className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors tabular-nums ${
                       isSelected
-                        ? "border-[#1D4ED8] bg-[#1D4ED8] text-white shadow-xs"
-                        : "border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50"
+                        ? "border-zinc-950 bg-[#0071E3] text-white"
+                        : "border-black/[0.06] bg-white text-zinc-700 hover:border-zinc-400 hover:text-[#1D1D1F]"
                     }`}
                   >
                     {formatIDR(preset)}
@@ -159,13 +136,13 @@ export default function HomePage() {
           <div className="lg:col-span-5">
             <label
               htmlFor="custom-tuition-input"
-              className="block text-xs font-semibold text-slate-700"
+              className="block text-xs font-medium text-[#6E6E73]"
             >
-              Atau Ketik UKT Sendiri (per Semester)
+              Nominal kustom (per semester)
             </label>
-            <div className="mt-1.5 flex items-center gap-2">
+            <div className="mt-2 flex items-center gap-3">
               <div className="relative flex-1">
-                <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500">
+                <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs text-zinc-400">
                   Rp
                 </span>
                 <input
@@ -179,14 +156,12 @@ export default function HomePage() {
                   }
                   onChange={(e) => handleCustomTuitionChange(e.target.value)}
                   placeholder="10.000.000"
-                  className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm font-bold text-slate-900 tabular-nums focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-200 focus:outline-none"
+                  className="w-full rounded-md border border-black/[0.06] bg-white py-1.5 pl-8 pr-3 text-sm font-medium text-[#1D1D1F] tabular-nums focus:border-zinc-950 focus:outline-none"
                 />
               </div>
-              <div className="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-right tabular-nums">
-                <p className="text-[10px] font-semibold uppercase text-slate-500">
-                  Per Bulan
-                </p>
-                <p className="text-xs font-extrabold text-[#1D4ED8] sm:text-sm">
+              <div className="shrink-0 text-right tabular-nums">
+                <p className="text-[11px] text-[#6E6E73]">Per bulan</p>
+                <p className="text-sm font-semibold text-[#1D1D1F]">
                   {formatIDR(monthlyTuition)}
                 </p>
               </div>
@@ -195,9 +170,9 @@ export default function HomePage() {
         </div>
 
         {/* Month Selector */}
-        <div className="mt-5">
-          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
-            Pilih Bulan Kuliah (Bulan 1 – Bulan 6)
+        <div>
+          <p className="mb-2 text-xs font-medium text-[#6E6E73]">
+            Bulan kuliah
           </p>
           <MonthSelector
             selectedMonth={selectedMonth}
@@ -206,73 +181,61 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ONLY 3 Main KPI Cards */}
+      {/* 3-Column Hairline KPI Strip */}
       <section
-        aria-label="Ringkasan 3 angka utama"
-        className="grid gap-4 md:grid-cols-3"
+        aria-label="Ringkasan angka utama"
+        className="grid divide-y divide-black/[0.06] rounded-xl border border-black/[0.06] bg-white md:grid-cols-3 md:divide-x md:divide-y-0"
       >
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
-              Uang Kuliahku Bulan Ini
-            </span>
-            <Coins className="h-4 w-4 text-[#1D4ED8]" aria-hidden="true" />
-          </div>
-          <p className="mt-2 text-2xl font-extrabold text-slate-900 tabular-nums sm:text-3xl">
+        <div className="p-5">
+          <p className="text-xs font-medium text-[#6E6E73]">
+            Total bulan ini
+          </p>
+          <p className="mt-1.5 text-2xl font-semibold tracking-tight text-[#1D1D1F] tabular-nums">
             {formatIDR(monthlyTuition)}
           </p>
-          <p className="mt-1 text-xs text-slate-500 tabular-nums">
-            Dari {formatIDR(semesterTuition)} dibagi 6 bulan
+          <p className="mt-1 text-xs text-[#6E6E73] tabular-nums">
+            {formatIDR(semesterTuition)} ÷ 6 bulan
           </p>
         </div>
 
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5 shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wide text-[#059669]">
-              Masuk ke Hak Mahasiswa
-            </span>
-            <ShieldCheck
-              className="h-4 w-4 text-[#059669]"
-              aria-hidden="true"
-            />
-          </div>
-          <div className="mt-2 flex items-baseline gap-2 tabular-nums">
-            <p className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
+        <div className="p-5">
+          <p className="text-xs font-medium text-[#6E6E73]">
+            Hak mahasiswa langsung
+          </p>
+          <div className="mt-1.5 flex items-baseline gap-2 tabular-nums">
+            <p className="text-2xl font-semibold tracking-tight text-[#1D1D1F]">
               {formatIDR(directActualIDR)}
             </p>
-            <span className="text-sm font-bold text-[#059669]">
-              ({formatPct(directShare.actualPct)})
+            <span className="text-xs font-medium text-emerald-700">
+              {formatPct(directShare.actualPct)}
             </span>
           </div>
-          <p className="mt-1 text-xs text-slate-600">
+          <p className="mt-1 text-xs text-[#6E6E73]">
             Lab, beasiswa, dan kegiatan mahasiswa
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
-              Masuk ke Gedung &amp; Acara
-            </span>
-            <Building2 className="h-4 w-4 text-[#64748B]" aria-hidden="true" />
-          </div>
-          <div className="mt-2 flex items-baseline gap-2 tabular-nums">
-            <p className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
+        <div className="p-5">
+          <p className="text-xs font-medium text-[#6E6E73]">
+            Gedung &amp; acara
+          </p>
+          <div className="mt-1.5 flex items-baseline gap-2 tabular-nums">
+            <p className="text-2xl font-semibold tracking-tight text-[#1D1D1F]">
               {formatIDR(indirectActualIDR)}
             </p>
-            <span className="text-sm font-bold text-slate-600">
-              ({formatPct(indirectActualPct)})
+            <span className="text-xs font-medium text-[#6E6E73]">
+              {formatPct(indirectActualPct)}
             </span>
           </div>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[#6E6E73]">
             Listrik gedung, kantor, dan acara kampus
           </p>
         </div>
       </section>
 
-      {/* Chart + 5 Compact Category Cards */}
-      <section className="grid gap-6 lg:grid-cols-12 lg:items-start">
-        <div className="lg:col-span-5 lg:sticky lg:top-24">
+      {/* Chart + Hairline Category Feed */}
+      <section className="grid gap-8 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-5 lg:sticky lg:top-20">
           <AllocationChart
             categories={snapshot.categories}
             monthlyTuition={monthlyTuition}
@@ -281,17 +244,17 @@ export default function HomePage() {
           />
         </div>
 
-        <div className="space-y-3 lg:col-span-7">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-slate-900">
-              5 Pos Anggaran ({snapshot.label})
+        <div className="lg:col-span-7">
+          <div className="mb-3 flex items-baseline justify-between">
+            <h2 className="text-sm font-semibold text-[#1D1D1F]">
+              Pos anggaran · {snapshot.label}
             </h2>
-            <span className="text-xs font-medium text-slate-500">
+            <span className="text-xs text-[#6E6E73]">
               {snapshot.phaseLabel}
             </span>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+          <div className="divide-y divide-black/[0.06] rounded-xl border border-black/[0.06] bg-white">
             {snapshot.categories.map((category) => {
               const calc = calculateCategoryVariance(
                 monthlyTuition,
@@ -308,72 +271,58 @@ export default function HomePage() {
                   : formatVariancePct(calc.variancePct);
 
               return (
-                <article
+                <button
                   key={category.id}
+                  type="button"
                   onClick={() => setActiveCategory(category)}
-                  className="group cursor-pointer rounded-2xl border border-slate-200 bg-white p-4 shadow-xs transition-all hover:border-blue-300 hover:shadow-md"
+                  className="group flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-zinc-50 focus:bg-zinc-50 focus:outline-none"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          className="h-3 w-3 shrink-0 rounded-full"
-                          style={{ backgroundColor: category.color }}
-                        />
-                        <h3 className="text-base font-bold text-slate-900 group-hover:text-[#1D4ED8]">
-                          {category.name}
-                        </h3>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <StatusBadge status={category.status} />
-                        <span
-                          className={`text-[11px] font-semibold ${
-                            category.isStudentDirectRight
-                              ? "text-[#059669]"
-                              : "text-slate-500"
-                          }`}
-                        >
-                          {category.isStudentDirectRight
-                            ? "• Langsung untuk Mahasiswa"
-                            : "• Biaya Gedung & Acara"}
-                        </span>
-                      </div>
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="h-2 w-2 shrink-0 rounded-full"
+                        style={{ backgroundColor: category.color }}
+                        aria-hidden="true"
+                      />
+                      <span className="truncate text-sm font-medium text-[#1D1D1F]">
+                        {category.name}
+                      </span>
                     </div>
-
-                    <div className="text-right tabular-nums">
-                      <p className="text-xl font-extrabold text-slate-900 sm:text-2xl">
-                        {primaryValue}
-                      </p>
-                      <p className="text-xs text-slate-500">
-                        Selisih dari Rencana:{" "}
-                        <strong
-                          className={
-                            calc.variancePct > 0 &&
-                            !category.isStudentDirectRight
-                              ? "text-[#D97706]"
-                              : calc.variancePct < 0 &&
-                                  category.isStudentDirectRight
-                                ? "text-[#DC2626]"
-                                : "text-[#059669]"
-                          }
-                        >
-                          {varianceLabel}
-                        </strong>
-                      </p>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#6E6E73]">
+                      <StatusBadge status={category.status} />
+                      <span aria-hidden="true">·</span>
+                      <span>
+                        {category.isStudentDirectRight
+                          ? "Langsung mahasiswa"
+                          : "Gedung & acara"}
+                      </span>
                     </div>
                   </div>
 
-                  <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs font-bold text-[#1D4ED8]">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Lihat Rincian</span>
-                    </span>
+                  <div className="flex shrink-0 items-center gap-3 tabular-nums">
+                    <div className="text-right">
+                      <p className="text-sm font-semibold text-[#1D1D1F] sm:text-base">
+                        {primaryValue}
+                      </p>
+                      <p
+                        className={`text-xs ${
+                          calc.variancePct > 0 && !category.isStudentDirectRight
+                            ? "text-amber-700"
+                            : calc.variancePct < 0 && category.isStudentDirectRight
+                              ? "text-red-700"
+                              : "text-emerald-700"
+                        }`}
+                      >
+                        {varianceLabel}
+                      </p>
+                    </div>
                     <ChevronRight
-                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                      className="h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:text-zinc-700"
+                      strokeWidth={1.6}
                       aria-hidden="true"
                     />
                   </div>
-                </article>
+                </button>
               );
             })}
           </div>
@@ -383,18 +332,18 @@ export default function HomePage() {
       {/* Research Context KK-01 */}
       <ResearchContextSection />
 
-      {/* Guided Step 2 CTA */}
-      <div className="flex justify-end pt-2">
+      {/* Next Step Link */}
+      <div className="flex justify-end border-t border-black/[0.06] pt-6">
         <Link
           href="/timeline"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#1D4ED8] px-6 py-4 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-800 sm:w-auto sm:text-base"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#0071E3] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0077ED]"
         >
-          <span>Lanjut Langkah 2: Lihat Bulan yang Bermasalah</span>
-          <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          <span>Lanjut ke Cek Masalah</span>
+          <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
         </Link>
       </div>
 
-      {/* Drill-down modal (includes Impact text) */}
+      {/* Drill-down modal */}
       <CategoryDrilldownModal
         category={activeCategory}
         month={snapshot.month}

@@ -3,37 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import {
-  AlertCircle,
-  Landmark,
-  Menu,
-  MessageSquarePlus,
-  SlidersHorizontal,
-  Wallet,
-  X,
-} from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const NAV_ITEMS = [
-  {
-    href: "/",
-    label: "1. Cek Uangku",
-    icon: Wallet,
-  },
-  {
-    href: "/timeline",
-    label: "2. Cek Masalah",
-    icon: AlertCircle,
-  },
-  {
-    href: "/scorecard",
-    label: "3. Coba Ubah",
-    icon: SlidersHorizontal,
-  },
-  {
-    href: "/feedback",
-    label: "4. Suarakan",
-    icon: MessageSquarePlus,
-  },
+  { href: "/", label: "Cek Uangku" },
+  { href: "/timeline", label: "Cek Masalah" },
+  { href: "/scorecard", label: "Coba Ubah" },
+  { href: "/feedback", label: "Suarakan" },
 ];
 
 export function Navbar() {
@@ -41,54 +17,38 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 border-b border-black/[0.08] bg-white/80 backdrop-blur-xl backdrop-saturate-150">
+      <div className="mx-auto flex h-13 w-full max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
         <Link
           href="/"
-          className="flex items-center gap-2.5 focus:outline-none"
+          className="text-base font-semibold tracking-tight text-[#1D1D1F] transition-opacity hover:opacity-80 focus:outline-none"
           onClick={() => setMobileOpen(false)}
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#1D4ED8] to-[#059669] text-white shadow-xs">
-            <Landmark className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-lg font-bold tracking-tight text-slate-900">
-                Transpar<span className="text-[#1D4ED8]">Edu</span>
-              </span>
-              <span className="hidden rounded-md border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-[#059669] sm:inline-block">
-                KK-01
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-500">
-              Simulasi Transparansi Uang Kuliah
-            </p>
-          </div>
+          TransparEdu
         </Link>
 
-        {/* Desktop 4-Step Navigation */}
-        <nav
-          aria-label="Navigasi 4 langkah"
-          className="hidden items-center gap-1.5 md:flex"
-        >
+        {/* Desktop Apple-style Top Nav */}
+        <nav aria-label="Navigasi utama" className="hidden items-center gap-7 md:flex">
           {NAV_ITEMS.map((item) => {
             const isActive =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
-            const Icon = item.icon;
+              item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-bold transition-colors ${
+                className={`relative py-3.5 text-[13px] tracking-tight transition-colors ${
                   isActive
-                    ? "bg-[#1D4ED8] text-white shadow-xs"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    ? "font-semibold text-[#1D1D1F]"
+                    : "font-normal text-[#52525B] hover:text-[#1D1D1F]"
                 }`}
               >
-                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{item.label}</span>
+                {item.label}
+                {isActive && (
+                  <span
+                    className="absolute inset-x-0 bottom-0 h-[1.5px] bg-[#1D1D1F]"
+                    aria-hidden="true"
+                  />
+                )}
               </Link>
             );
           })}
@@ -98,14 +58,14 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-50 md:hidden"
+          className="inline-flex items-center justify-center rounded-md p-1.5 text-[#1D1D1F] hover:bg-black/[0.05] md:hidden"
           aria-expanded={mobileOpen}
           aria-label="Buka menu navigasi"
         >
           {mobileOpen ? (
-            <X className="h-5 w-5" aria-hidden="true" />
+            <X className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           ) : (
-            <Menu className="h-5 w-5" aria-hidden="true" />
+            <Menu className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           )}
         </button>
       </div>
@@ -114,28 +74,24 @@ export function Navbar() {
       {mobileOpen && (
         <nav
           aria-label="Navigasi seluler"
-          className="border-t border-slate-200 bg-white px-4 py-3 md:hidden"
+          className="border-t border-black/[0.06] bg-white/95 px-4 py-2 backdrop-blur-xl md:hidden"
         >
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col">
             {NAV_ITEMS.map((item) => {
               const isActive =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
-              const Icon = item.icon;
+                item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-bold transition-colors ${
+                  className={`rounded-lg px-3 py-2.5 text-sm transition-colors ${
                     isActive
-                      ? "bg-[#1D4ED8] text-white"
-                      : "text-slate-700 hover:bg-slate-100"
+                      ? "bg-[#F5F5F7] font-semibold text-[#1D1D1F]"
+                      : "text-[#6E6E73] hover:bg-[#F5F5F7] hover:text-[#1D1D1F]"
                   }`}
                 >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                  <span>{item.label}</span>
+                  {item.label}
                 </Link>
               );
             })}

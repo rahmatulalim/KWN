@@ -7,21 +7,30 @@ import { SimulationProvider } from "@/components/SimulationProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title:
-    "TransparEdu — Simulasi Transparansi & Akuntabilitas Anggaran Pendidikan",
+  title: {
+    default: "TransparEdu — Simulasi Transparansi Anggaran Pendidikan",
+    template: "%s | TransparEdu",
+  },
   description:
-    "Aplikasi simulasi edukatif aliran anggaran kuliah bulanan, evaluasi hak & keadilan mahasiswa, serta akuntabilitas pendidikan tinggi (KK-01 • SDGs 16).",
+    "Simulasi edukatif aliran anggaran kuliah bulanan, evaluasi hak & keadilan mahasiswa, serta akuntabilitas pendidikan tinggi (KK-01 · SDGs 16).",
+  openGraph: {
+    title: "TransparEdu — Simulasi Transparansi Anggaran Pendidikan",
+    description:
+      "Pantau alokasi UKT bulanan, uji simulasi realokasi anggaran, dan suarakan akuntabilitas kampus.",
+    type: "website",
+    locale: "id_ID",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="id" className="h-full antialiased">
-      <body className="flex min-h-full flex-col bg-[#F8FAFC] text-slate-900">
+      <body className="flex min-h-full flex-col bg-[#F5F5F7] text-[#1D1D1F]">
         <SimulationProvider>
           <SimulationBanner />
           <Suspense
             fallback={
-              <div className="h-16 border-b border-slate-200 bg-white" />
+              <div className="h-12 border-b border-[#E5E5EA] bg-white/80" />
             }
           >
             <Navbar />

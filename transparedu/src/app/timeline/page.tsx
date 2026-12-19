@@ -14,16 +14,7 @@ import {
   BarChart,
   Bar,
 } from "recharts";
-import {
-  AlertTriangle,
-  ArrowRight,
-  ChevronDown,
-  ChevronUp,
-  Filter,
-  Table2,
-  TrendingDown,
-  TrendingUp,
-} from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { useSimulation } from "@/components/SimulationProvider";
 import { StatusBadge } from "@/components/StatusBadge";
 import { CATEGORY_META, MONTHLY_BUDGET_DATA } from "@/data/mockBudget";
@@ -71,8 +62,8 @@ function TimelineTooltip({
 
   const row = payload[0].payload;
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-3 text-xs shadow-lg">
-      <p className="font-bold text-slate-900">
+    <div className="rounded-xl border border-black/[0.06] bg-white p-3 text-xs shadow-lg">
+      <p className="font-bold text-[#1D1D1F]">
         {row.monthLabel} — {row.phase}
       </p>
       <div className="mt-2 space-y-1 tabular-nums">
@@ -88,7 +79,7 @@ function TimelineTooltip({
               />
               {item.name}
             </span>
-            <span className="font-bold text-slate-900">
+            <span className="font-bold text-[#1D1D1F]">
               {formatPct(Number(item.value ?? 0))}
             </span>
           </div>
@@ -194,104 +185,120 @@ export default function TimelinePage() {
   }, [categoryFilter, monthlyTuition, varianceFilter]);
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-4 pt-8 pb-12 sm:px-6 sm:pt-10 lg:px-8">
+    <div className="mx-auto w-full max-w-[1440px] space-y-8 px-5 pt-8 pb-16 sm:px-8 sm:pt-10 lg:px-12">
       {/* Header */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-[#DC2626]">
-              <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-              Langkah 2 • Cek Masalah
-            </span>
-            <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-              Kapan Uang Kuliah Bermasalah dalam 1 Semester?
-            </h1>
-            <p className="mt-1 text-sm text-slate-600">
-              Pantau bulan mana yang pos gedung dan acaranya membengkak.
-            </p>
-          </div>
+      <section className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-[#1D1D1F] sm:text-3xl">
+            Pergerakan dana 1 semester
+          </h1>
+          <p className="mt-1 text-sm text-[#6E6E73]">
+            Pantau bulan ketika pos gedung dan acara membengkak.
+          </p>
+        </div>
 
-          <div className="rounded-xl border border-blue-200 bg-[#EFF6FF] px-4 py-2.5 text-xs tabular-nums">
-            <p className="font-semibold text-slate-600">UKT Terpilih</p>
-            <p className="text-sm font-extrabold text-[#1D4ED8]">
-              {formatIDR(semesterTuition)} / sem
-            </p>
-            <p className="text-[11px] text-slate-600">
-              ({formatIDR(monthlyTuition)} / bulan)
-            </p>
+        <div className="flex flex-wrap items-center gap-3 text-xs text-[#6E6E73] tabular-nums">
+          <span>
+            <strong className="font-semibold text-[#1D1D1F]">
+              {formatIDR(semesterTuition)}
+            </strong>{" "}
+            / sem · {formatIDR(monthlyTuition)} / bln
+          </span>
+          <div className="no-print flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                const header = "Bulan,Fase,Kategori,Rencana (%),Terpakai (%),Selisih (%),Status\n";
+                const body = varianceRows
+                  .map(
+                    (r) =>
+                      `"${r.monthLabel}","${r.phaseLabel}","${r.categoryName}",${r.plannedPct},${r.actualPct},${r.variancePct},"${r.status}"`
+                  )
+                  .join("\n");
+                const blob = new Blob([header + body], {
+                  type: "text/csv;charset=utf-8;",
+                });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "ringkasan-anggaran-transparedu.csv";
+                a.click();
+                URL.revokeObjectURL(url);
+              }}
+              className="rounded-full border border-[#D2D2D7] bg-white px-3 py-1.5 text-xs font-medium text-[#1D1D1F] transition-colors hover:bg-black/[0.03]"
+            >
+              Unduh CSV
+            </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="rounded-full border border-[#D2D2D7] bg-white px-3 py-1.5 text-xs font-medium text-[#1D1D1F] transition-colors hover:bg-black/[0.03]"
+            >
+              Cetak / PDF
+            </button>
           </div>
         </div>
       </section>
 
-      {/* Highlight Box Bulan 4 ABOVE Chart */}
-      <section className="rounded-2xl border-2 border-red-300 bg-red-50/70 p-5 shadow-xs">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3">
-            <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#DC2626] text-white">
-              <AlertTriangle className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#DC2626]">
-                Bulan 4 • Perlu Klarifikasi
-              </span>
-              <h2 className="text-lg font-extrabold text-slate-900">
-                Temuan Utama: Biaya Acara &amp; Gedung Membengkak
-              </h2>
-              <p className="mt-0.5 text-sm text-slate-700">
-                Porsi langsung untuk mahasiswa turun dari rencana 68% menjadi{" "}
-                <strong className="text-[#DC2626]">61,0%</strong> karena biaya
-                acara dan listrik gedung melonjak.
-              </p>
-            </div>
+      {/* Quiet Highlight Strip for Bulan 4 */}
+      <section className="flex flex-col gap-3 rounded-2xl border border-black/[0.06] bg-white px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-0.5">
+          <div className="flex items-center gap-2 text-xs font-medium text-[#D70015]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#D70015]" aria-hidden="true" />
+            <span>Bulan 4 · Perlu Klarifikasi</span>
           </div>
-
-          <Link
-            href="/scorecard"
-            onClick={() => setSelectedMonth(4)}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-red-700 sm:text-sm"
-          >
-            <span>Perbaiki Bulan 4</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <p className="text-sm text-[#1D1D1F]">
+            Porsi hak mahasiswa turun dari rencana 68% menjadi{" "}
+            <strong className="font-semibold tabular-nums">61,0%</strong> karena biaya acara dan gedung melonjak.
+          </p>
         </div>
+
+        <Link
+          href="/scorecard"
+          onClick={() => setSelectedMonth(4)}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#0071E3] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#0077ED]"
+        >
+          <span>Perbaiki Bulan 4</span>
+          <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+        </Link>
       </section>
 
       {/* Multi-Month Chart */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <section className="rounded-2xl border border-black/[0.06] bg-white p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">
-              Grafik Pergerakan Dana (Bulan 1 – Bulan 6)
+            <h2 className="text-[15px] font-semibold text-[#1D1D1F]">
+              Tren alokasi (Bulan 1 – Bulan 6)
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#6E6E73]">
               {chartType === "trend"
-                ? "Bandingkan target rencana vs. realisasi hak mahasiswa tiap bulan."
-                : "Pembagian 5 kategori dari total 100% uang kuliah tiap bulan."}
+                ? "Target rencana dibanding realisasi hak mahasiswa."
+                : "Komposisi 5 kategori dari total 100% uang kuliah."}
             </p>
           </div>
 
-          <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-1">
+          <div className="inline-flex rounded-lg bg-black/[0.05] p-0.5">
             <button
               type="button"
               onClick={() => setChartType("trend")}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`rounded-md px-3 py-1 text-xs font-medium transition-all ${
                 chartType === "trend"
-                  ? "bg-[#1D4ED8] text-white"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-white text-[#1D1D1F] shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
+                  : "text-[#6E6E73] hover:text-[#1D1D1F]"
               }`}
             >
-              Tren Hak Mahasiswa
+              Tren hak mahasiswa
             </button>
             <button
               type="button"
               onClick={() => setChartType("stacked")}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`rounded-md px-3 py-1 text-xs font-medium transition-all ${
                 chartType === "stacked"
-                  ? "bg-[#1D4ED8] text-white"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-white text-[#1D1D1F] shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
+                  : "text-[#6E6E73] hover:text-[#1D1D1F]"
               }`}
             >
-              Semua Kategori
+              Semua kategori
             </button>
           </div>
         </div>
@@ -414,11 +421,14 @@ export default function TimelinePage() {
         </div>
       </section>
 
-      {/* Compact 6-Month Cards */}
-      <section className="space-y-3">
-        <h2 className="text-lg font-bold text-slate-900">
-          Ringkasan Bulan 1 sampai Bulan 6
-        </h2>
+      {/* Clean 6-Month Overview Grid */}
+      <section className="space-y-4">
+        <div className="flex items-baseline justify-between">
+          <h2 className="text-[15px] font-semibold text-[#1D1D1F]">
+            Ringkasan per bulan
+          </h2>
+          <span className="text-xs text-[#6E6E73]">Bulan 1 – Bulan 6</span>
+        </div>
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {MONTHLY_BUDGET_DATA.map((m) => {
@@ -430,81 +440,82 @@ export default function TimelinePage() {
             const underBudgetCats = m.categories.filter(
               (c) => c.actualPct < c.plannedPct
             );
+            const isCritical = statusSummary.overallStatus === "Perlu Klarifikasi";
 
             return (
               <article
                 key={m.month}
-                className={`flex flex-col justify-between rounded-2xl border bg-white p-4 shadow-xs ${
-                  statusSummary.overallStatus === "Perlu Klarifikasi"
-                    ? "border-red-300 ring-1 ring-red-100"
-                    : "border-slate-200"
+                className={`flex flex-col justify-between rounded-2xl border bg-white p-5 transition-colors ${
+                  isCritical
+                    ? "border-[#D70015]/30"
+                    : "border-black/[0.06]"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[#1D4ED8]">
-                      {m.label} • {m.phaseLabel}
+                    <span className="text-xs font-medium text-[#6E6E73]">
+                      {m.label} · {m.phaseLabel}
                     </span>
                     <StatusBadge status={statusSummary.overallStatus} />
                   </div>
 
-                  <h3 className="mt-2 text-sm font-bold text-slate-900">
+                  <h3 className="mt-2 text-sm font-semibold leading-snug text-[#1D1D1F]">
                     {m.headlineEvent}
                   </h3>
 
-                  <div className="mt-3 flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-xs tabular-nums">
-                    <span className="text-slate-600">Untuk Mahasiswa:</span>
-                    <span className="font-bold text-slate-900">
-                      {formatPct(direct.actualPct)}{" "}
-                      <span
-                        className={
-                          direct.variancePct >= 0
-                            ? "text-[#059669]"
-                            : "text-[#DC2626]"
-                        }
-                      >
-                        ({formatVariancePct(direct.variancePct)})
+                  {/* Clean metric + micro bar */}
+                  <div className="mt-4 space-y-1.5">
+                    <div className="flex items-baseline justify-between text-xs tabular-nums">
+                      <span className="text-[#6E6E73]">Hak mahasiswa</span>
+                      <span className="font-semibold text-[#1D1D1F]">
+                        {formatPct(direct.actualPct)}{" "}
+                        <span
+                          className={`font-medium ${
+                            direct.variancePct >= 0
+                              ? "text-[#248A3D]"
+                              : "text-[#D70015]"
+                          }`}
+                        >
+                          ({formatVariancePct(direct.variancePct)})
+                        </span>
                       </span>
-                    </span>
+                    </div>
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/[0.06]">
+                      <div
+                        className={`h-full rounded-full ${
+                          isCritical ? "bg-[#D70015]" : "bg-[#1D1D1F]"
+                        }`}
+                        style={{ width: `${direct.actualPct}%` }}
+                      />
+                    </div>
                   </div>
 
-                  <div className="mt-2.5 space-y-1 text-xs">
+                  {/* Concise delta list */}
+                  <div className="mt-4 space-y-1.5 border-t border-black/[0.06] pt-3 text-xs leading-relaxed text-[#6E6E73]">
                     {overBudgetCats.length > 0 && (
-                      <p className="flex items-start gap-1.5 text-amber-800">
-                        <TrendingUp
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D97706]"
-                          aria-hidden="true"
-                        />
-                        <span>
-                          <strong>Pos Membengkak:</strong>{" "}
-                          {overBudgetCats
-                            .map(
-                              (c) =>
-                                `${c.name} (${formatVariancePct(
-                                  c.actualPct - c.plannedPct
-                                )})`
-                            )
-                            .join(", ")}
-                        </span>
+                      <p>
+                        <span className="font-medium text-[#B25000]">Naik:</span>{" "}
+                        {overBudgetCats
+                          .map(
+                            (c) =>
+                              `${c.name} (${formatVariancePct(
+                                c.actualPct - c.plannedPct
+                              )})`
+                          )
+                          .join(", ")}
                       </p>
                     )}
                     {underBudgetCats.length > 0 && (
-                      <p className="flex items-start gap-1.5 text-slate-700">
-                        <TrendingDown
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1D4ED8]"
-                          aria-hidden="true"
-                        />
-                        <span>
-                          <strong>Pos Berkurang:</strong>{" "}
-                          {underBudgetCats
-                            .map(
-                              (c) =>
-                                `${c.name} (${formatVariancePct(
-                                  c.actualPct - c.plannedPct
-                                )})`
-                            )
-                            .join(", ")}
-                        </span>
+                      <p>
+                        <span className="font-medium text-[#1D1D1F]">Turun:</span>{" "}
+                        {underBudgetCats
+                          .map(
+                            (c) =>
+                              `${c.name} (${formatVariancePct(
+                                c.actualPct - c.plannedPct
+                              )})`
+                          )
+                          .join(", ")}
                       </p>
                     )}
                   </div>
@@ -515,147 +526,128 @@ export default function TimelinePage() {
         </div>
       </section>
 
-      {/* Collapsible Accordion for Long 6-Month Table */}
-      <section className="rounded-2xl border border-slate-200 bg-white shadow-xs">
+      {/* Collapsible 6-Month Table */}
+      <section className="rounded-2xl border border-black/[0.06] bg-white">
         <button
           type="button"
           onClick={() => setShowTable((prev) => !prev)}
           aria-expanded={showTable}
-          className="flex w-full items-center justify-between gap-3 px-6 py-4 text-left transition-colors hover:bg-slate-50"
+          className="flex w-full items-center justify-between gap-3 px-6 py-4 text-left transition-colors hover:bg-black/[0.02]"
         >
-          <div className="flex items-center gap-2.5">
-            <Table2 className="h-5 w-5 text-[#1D4ED8]" aria-hidden="true" />
-            <div>
-              <h2 className="text-base font-bold text-slate-900">
-                Lihat Tabel Rincian 6 Bulan
-              </h2>
-              <p className="text-xs text-slate-500">
-                Daftar lengkap pos membengkak dan pos berkurang dari Bulan 1–6.
-              </p>
-            </div>
+          <div>
+            <h2 className="text-[15px] font-semibold text-[#1D1D1F]">
+              Tabel rincian 6 bulan
+            </h2>
+            <p className="mt-0.5 text-xs text-[#6E6E73]">
+              Perbandingan lengkap rencana, realisasi, dan selisih per pos.
+            </p>
           </div>
-          <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700">
-            {showTable ? "Sembunyikan" : "Buka Tabel"}
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-[#0071E3]">
+            <span>{showTable ? "Tutup" : "Lihat tabel"}</span>
             {showTable ? (
-              <ChevronUp className="h-4 w-4" aria-hidden="true" />
+              <ChevronUp className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             ) : (
-              <ChevronDown className="h-4 w-4" aria-hidden="true" />
+              <ChevronDown className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             )}
           </span>
         </button>
 
         {showTable && (
-          <div className="border-t border-slate-200 p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-                  <Filter className="h-3.5 w-3.5" aria-hidden="true" />
-                  Saring:
-                </span>
-                <select
-                  aria-label="Filter kategori"
-                  value={categoryFilter}
-                  onChange={(e) => setCategoryFilter(e.target.value)}
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-[#1D4ED8] focus:outline-none"
-                >
-                  <option value="all">Semua Kategori</option>
-                  {CATEGORY_META.map((cat) => (
-                    <option key={cat.id} value={cat.id}>
-                      {cat.name}
-                    </option>
-                  ))}
-                </select>
-
-                <select
-                  aria-label="Filter perubahan pos"
-                  value={varianceFilter}
-                  onChange={(e) =>
-                    setVarianceFilter(
-                      e.target.value as "all" | "over" | "under" | "attention"
-                    )
-                  }
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-[#1D4ED8] focus:outline-none"
-                >
-                  <option value="all">Pos Membengkak &amp; Pos Berkurang</option>
-                  <option value="over">Hanya Pos Membengkak</option>
-                  <option value="under">Hanya Pos Berkurang</option>
-                  <option value="attention">
-                    Menunggu / Perlu Klarifikasi
+          <div className="border-t border-black/[0.06] p-6">
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                aria-label="Filter kategori"
+                value={categoryFilter}
+                onChange={(e) => setCategoryFilter(e.target.value)}
+                className="rounded-md border border-[#D2D2D7] bg-white px-2.5 py-1.5 text-xs text-[#1D1D1F] focus:border-[#0071E3] focus:outline-none"
+              >
+                <option value="all">Semua kategori</option>
+                {CATEGORY_META.map((cat) => (
+                  <option key={cat.id} value={cat.id}>
+                    {cat.name}
                   </option>
-                </select>
-              </div>
+                ))}
+              </select>
+
+              <select
+                aria-label="Filter perubahan pos"
+                value={varianceFilter}
+                onChange={(e) =>
+                  setVarianceFilter(
+                    e.target.value as "all" | "over" | "under" | "attention"
+                  )
+                }
+                className="rounded-md border border-[#D2D2D7] bg-white px-2.5 py-1.5 text-xs text-[#1D1D1F] focus:border-[#0071E3] focus:outline-none"
+              >
+                <option value="all">Semua perubahan</option>
+                <option value="over">Hanya pos naik</option>
+                <option value="under">Hanya pos turun</option>
+                <option value="attention">Menunggu / Perlu klarifikasi</option>
+              </select>
             </div>
 
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[680px] border-collapse text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
-                    <th className="px-3.5 py-3 font-semibold">Bulan</th>
-                    <th className="px-3.5 py-3 font-semibold">Kategori</th>
-                    <th className="px-3.5 py-3 text-right font-semibold">
-                      Rencana
-                    </th>
-                    <th className="px-3.5 py-3 text-right font-semibold">
-                      Terpakai
-                    </th>
-                    <th className="px-3.5 py-3 text-right font-semibold">
-                      Selisih dari Rencana
-                    </th>
-                    <th className="px-3.5 py-3 font-semibold">Status</th>
+                  <tr className="border-b border-black/[0.08] text-xs text-[#6E6E73]">
+                    <th className="py-3 pr-4 font-medium">Bulan</th>
+                    <th className="px-4 py-3 font-medium">Kategori</th>
+                    <th className="px-4 py-3 text-right font-medium">Rencana</th>
+                    <th className="px-4 py-3 text-right font-medium">Terpakai</th>
+                    <th className="px-4 py-3 text-right font-medium">Selisih</th>
+                    <th className="py-3 pl-4 font-medium">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-black/[0.06]">
                   {varianceRows.map((row) => (
                     <tr
                       key={`${row.month}-${row.categoryId}`}
-                      className="hover:bg-slate-50/70"
+                      className="hover:bg-black/[0.015]"
                     >
-                      <td className="px-3.5 py-3">
-                        <span className="font-bold text-slate-900">
+                      <td className="py-3 pr-4">
+                        <span className="font-medium text-[#1D1D1F]">
                           {row.monthLabel}
                         </span>
-                        <span className="block text-[11px] text-slate-500">
+                        <span className="block text-[11px] text-[#6E6E73]">
                           {row.phaseLabel}
                         </span>
                       </td>
-                      <td className="px-3.5 py-3">
-                        <span className="font-semibold text-slate-900">
-                          {row.categoryName}
-                        </span>
+                      <td className="px-4 py-3 font-medium text-[#1D1D1F]">
+                        {row.categoryName}
                       </td>
-                      <td className="px-3.5 py-3 text-right tabular-nums">
-                        <span className="font-semibold text-slate-700">
+                      <td className="px-4 py-3 text-right tabular-nums">
+                        <span className="text-[#1D1D1F]">
                           {formatPct(row.plannedPct)}
                         </span>
-                        <span className="block text-[11px] text-slate-500">
+                        <span className="block text-[11px] text-[#6E6E73]">
                           {formatIDR(row.plannedIDR)}
                         </span>
                       </td>
-                      <td className="px-3.5 py-3 text-right tabular-nums">
-                        <span className="font-bold text-slate-900">
+                      <td className="px-4 py-3 text-right tabular-nums">
+                        <span className="font-medium text-[#1D1D1F]">
                           {formatPct(row.actualPct)}
                         </span>
-                        <span className="block text-[11px] text-slate-500">
+                        <span className="block text-[11px] text-[#6E6E73]">
                           {formatIDR(row.actualIDR)}
                         </span>
                       </td>
-                      <td className="px-3.5 py-3 text-right tabular-nums">
+                      <td className="px-4 py-3 text-right tabular-nums">
                         <span
-                          className={`font-bold ${
+                          className={`font-medium ${
                             row.variancePct > 0 && !row.isStudentDirectRight
-                              ? "text-[#D97706]"
+                              ? "text-[#B25000]"
                               : row.variancePct < 0 && row.isStudentDirectRight
-                                ? "text-[#DC2626]"
-                                : "text-[#059669]"
+                                ? "text-[#D70015]"
+                                : "text-[#248A3D]"
                           }`}
                         >
                           {formatVariancePct(row.variancePct)}
                         </span>
-                        <span className="block text-[11px] text-slate-500">
+                        <span className="block text-[11px] text-[#6E6E73]">
                           {formatVarianceIDR(row.varianceIDR)}
                         </span>
                       </td>
-                      <td className="px-3.5 py-3">
+                      <td className="py-3 pl-4">
                         <StatusBadge status={row.status} />
                       </td>
                     </tr>
@@ -667,14 +659,14 @@ export default function TimelinePage() {
         )}
       </section>
 
-      {/* Guided Step 3 CTA */}
-      <div className="flex justify-end pt-2">
+      {/* Compact Next Step CTA */}
+      <div className="flex justify-end border-t border-black/[0.06] pt-6">
         <Link
           href="/scorecard"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#059669] px-6 py-4 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-700 sm:w-auto sm:text-base"
+          className="inline-flex items-center gap-2 rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0077ED]"
         >
-          <span>Lanjut Langkah 3: Simulasikan Perbaikan Anggaran</span>
-          <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          <span>Lanjut ke Coba Ubah</span>
+          <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
         </Link>
       </div>
     </div>
